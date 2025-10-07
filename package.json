@@ -1,0 +1,14 @@
+{
+	"name": "pulse-news",
+	"private": true,
+	"version": "1.0.0",
+	"description": "Simple NewsAPI frontend with local proxy to avoid CORS",
+	"scripts": {
+		"start": "node server.js"
+	},
+	"dependencies": {
+		"express": "^4.19.2"
+	}
+}
+
+

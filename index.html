@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pulse News</title>
+    <meta name="description" content="Fast, simple, and beautiful headlines from top sources." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo" aria-hidden="true">🗞️</div>
+            <h1 class="title">Pulse News</h1>
+        </div>
+        <div class="controls">
+            <div class="search-wrap">
+                <input id="searchInput" type="search" placeholder="Search headlines..." aria-label="Search headlines" />
+            </div>
+            <select id="categorySelect" aria-label="Category">
+                <option value="business" selected>Business</option>
+                <option value="general">General</option>
+                <option value="technology">Technology</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="health">Health</option>
+                <option value="science">Science</option>
+                <option value="sports">Sports</option>
+            </select>
+            <select id="countrySelect" aria-label="Country">
+                <option value="us" selected>United States</option>
+                <option value="gb">United Kingdom</option>
+                <option value="ca">Canada</option>
+                <option value="au">Australia</option>
+                <option value="in">India</option>
+            </select>
+            <button id="refreshBtn" class="btn" aria-label="Refresh">⟳ Refresh</button>
+            <button id="randomBtn" class="btn primary" aria-label="Surprise me">🎲 Surprise</button>
+            <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+            <button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙️</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="status-bar" id="statusBar" role="status" aria-live="polite"></section>
+        <section id="grid" class="grid" aria-label="Headlines grid"></section>
+    </main>
+
+    <dialog id="articleModal" class="modal">
+        <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+        <div class="modal-body">
+            <img id="modalImage" alt="" />
+            <div class="modal-content">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDesc"></p>
+                <div class="meta">
+                    <span id="modalSource"></span>
+                    <span id="modalDate"></span>
+                </div>
+                <div class="modal-actions">
+                    <a id="modalLink" class="btn primary" target="_blank" rel="noopener noreferrer">Read full story</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="settingsModal" class="modal">
+        <button class="modal-close" id="settingsClose" aria-label="Close">✕</button>
+        <div class="modal-body settings">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <form id="settingsForm">
+                    <label>
+                        <span>NewsAPI Key</span>
+                        <input id="apiKeyInput" type="password" placeholder="Paste your API key" autocomplete="off" />
+                    </label>
+                    <label>
+                        <span>Endpoint</span>
+                        <select id="endpointSelect">
+                            <option value="https://newsapi.org/v2/top-headlines">Top Headlines</option>
+                            <option value="https://newsapi.org/v2/everything">Everything</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Page size</span>
+                        <input id="pageSizeInput" type="number" min="5" max="100" step="5" />
+                    </label>
+                    <label>
+                        <span>Proxy URL (optional, for CORS)</span>
+                        <input id="proxyInput" type="url" placeholder="e.g. https://cors.isomorphic-git.org/" />
+                    </label>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn primary">Save</button>
+                    </div>
+                </form>
+                <p class="hint">Tip: You can also set `window.NEWSAPI_KEY` or add ?key=... to the URL.</p>
+            </div>
+        </div>
+    </dialog>
+
+    <template id="cardTemplate">
+        <article class="card">
+            <div class="image-wrap">
+                <img class="thumb" alt="" loading="lazy" />
+            </div>
+            <div class="card-body">
+                <div class="source-row">
+                    <span class="source"></span>
+                    <span class="dot">•</span>
+                    <span class="time"></span>
+                </div>
+                <h3 class="headline"></h3>
+                <p class="summary"></p>
+                <div class="card-actions">
+                    <button class="btn tiny more-btn">Quick view</button>
+                    <a class="btn tiny primary open-btn" target="_blank" rel="noopener noreferrer">Open</a>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js" defer></script>
+    <noscript>
+        This site requires JavaScript to fetch and display headlines.
+    </noscript>
+</body>
+ </html>
+
+
