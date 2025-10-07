@@ -1,2 +1,2 @@
 # BestAPIFetching
-This Thing helps me work with AI
+This Thing helps me work with API
