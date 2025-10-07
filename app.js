@@ -5,18 +5,12 @@
 	const CONFIG = {
 		// Default API key (can be overridden via Settings or ?key=...)
 		apiKey: "a668a94a107d48938ca722e8238ed0f3",
-		// Default endpoint: top-headlines
-		endpoint: (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-			? "/api/top-headlines"
-			: "https://newsapi.org/v2/top-headlines",
+		// Default endpoint: use Netlify Function proxy in all envs
+		endpoint: "/api/top-headlines",
 		// Endpoint used when performing a text search
-		searchEndpoint: (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-			? "/api/everything"
-			: "https://newsapi.org/v2/everything",
+		searchEndpoint: "/api/everything",
 		// Fallback demo query if API blocked
-		fallbackQuery: (location.hostname === "localhost" || location.hostname === "127.0.0.1")
-			? "/api/everything?q=technology&sortBy=publishedAt"
-			: "https://newsapi.org/v2/everything?q=technology&sortBy=publishedAt",
+		fallbackQuery: "/api/everything?q=technology&sortBy=publishedAt",
 		country: "us",
 		category: "business",
 		pageSize: 30,
